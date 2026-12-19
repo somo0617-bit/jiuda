@@ -85,7 +85,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .btn--wide{width:100%}
 
 /* ---------- 헤더 ---------- */
-.site-header{position:fixed;top:0;left:0;right:0;z-index:100;color:#EAF1FF;background:rgba(6,20,39,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08);transition:background .25s ease,color .25s ease,border-color .25s ease}
+.site-header{position:fixed;top:0;left:0;right:0;z-index:100;color:#EAF1FF;background:rgba(6,20,39,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08);transition:background .25s ease,color .25s ease,border-color .25s ease}
 .site-header.scrolled{background:rgba(255,255,255,.94);color:var(--ink);border-bottom-color:var(--line);box-shadow:0 6px 24px -14px rgba(11,34,70,.25)}
 .header-inner{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .brand{display:inline-flex;align-items:center;gap:10px;flex:none}
@@ -365,6 +365,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
   .nav.open{display:flex}
   .nav a{color:var(--ink);padding:14px 16px;font-size:16px}
   .nav a:hover{background:var(--blue-50)}
+  .site-header .nav a.active,.site-header.scrolled .nav a.active{color:var(--blue-600);background:var(--blue-50)}
   .header-tel{display:none}
   .menu-btn{display:inline-flex}
   .hero-inner{grid-template-columns:1fr;gap:44px}
@@ -1224,7 +1225,9 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 
   /* ---------------- 현재 섹션 표시 ---------------- */
   var navLinks = $$('#nav a');
-  var sections = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  /* 문의(#contact)까지 추적해 문의 영역에서는 상단 메뉴 강조를 해제한다 */
+  var sections = ['problems', 'showcase', 'pricing', 'rental', 'faq', 'contact']
+    .map(function (id) { return document.getElementById(id); }).filter(Boolean);
   if ('IntersectionObserver' in window && sections.length) {
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
