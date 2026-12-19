@@ -85,7 +85,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .btn--wide{width:100%}
 
 /* ---------- 헤더 ---------- */
-.site-header{position:fixed;top:0;left:0;right:0;z-index:100;color:#EAF1FF;background:rgba(6,20,39,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08);transition:background .25s ease,color .25s ease,border-color .25s ease}
+.site-header{position:fixed;top:0;left:0;right:0;z-index:100;color:#EAF1FF;background:rgba(6,20,39,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08);transition:background .25s ease,color .25s ease,border-color .25s ease}
 .site-header.scrolled{background:rgba(255,255,255,.94);color:var(--ink);border-bottom-color:var(--line);box-shadow:0 6px 24px -14px rgba(11,34,70,.25)}
 .header-inner{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .brand{display:inline-flex;align-items:center;gap:10px;flex:none}
@@ -1205,6 +1205,9 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
   function onScroll() {
     if (window.scrollY > 8) header.classList.add('scrolled');
     else header.classList.remove('scrolled');
+    if (window.scrollY < 160) {
+      $$('#nav a').forEach(function (a) { a.classList.remove('active'); });
+    }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
